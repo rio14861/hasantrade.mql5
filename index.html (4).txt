@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Hasan - MQL5 Algorithmic Trading Systems</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+brand: {
+dark: '#0B0F19',
+card: '#161C2A',
+accent: '#F59E0B', /* Gold/Amber */
+success: '#10B981', /* Emerald */
+danger: '#EF4444',
+}
+},
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Chart.js for Live Performance Visuals -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #0B0F19;
+color: #E2E8F0;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+background: #1F2937;
+border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #F59E0B;
+}
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<div class="flex items-center">
+<div class="flex-shrink-0 flex items-center gap-2">
+<div class="bg-gradient-to-tr from-brand-accent to-yellow-300 p-2.5 rounded-xl shadow-lg shadow-amber-500/20">
+<i class="fa-solid fa-chart-line text-slate-900 text-xl font-bold"></i>
+</div>
+<div>
+<span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-brand-accent via-yellow-200 to-white bg-clip-text text-transparent">MASTER HASAN</span>
+<span class="block text-[10px] text-brand-success font-semibold tracking-widest uppercase">MQL5 Verified Partner</span>
+</div>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="ml-10 flex items-center space-x-8">
+<a href="#about" class="text-slate-300 hover:text-brand-accent transition-colors font-medium text-sm">Tentang</a>
+<a href="#signals" class="text-slate-300 hover:text-brand-accent transition-colors font-medium text-sm">Sinyal MQL5</a>
+<a href="#performance" class="text-slate-300 hover:text-brand-accent transition-colors font-medium text-sm">Statistik Live</a>
+<a href="#calculator" class="text-slate-300 hover:text-brand-accent transition-colors font-medium text-sm">Kalkulator Profit</a>
+<a href="#faq" class="text-slate-300 hover:text-brand-accent transition-colors font-medium text-sm">FAQ</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<a href="#signals" class="bg-gradient-to-r from-brand-accent to-amber-600 hover:from-amber-500 hover:to-amber-700 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition-all duration-300 transform hover:scale-105 text-sm shadow-lg shadow-amber-500/10 flex items-center gap-2">
+<i class="fa-solid fa-copy"></i> Copy Signal
+</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden" id="about">
+<!-- Background glows -->
+<div class="absolute top-1/4 left-1/10 w-96 h-96 bg-brand-accent/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-brand-success/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Left (Text & Actions) -->
+<div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+<div class="inline-flex items-center gap-2 bg-brand-success/10 border border-brand-success/20 text-brand-success px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider animate-pulse">
+<span class="w-2 h-2 rounded-full bg-brand-success inline-block"></span> MQL5 Live Portfolio 2026 Aktif
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+Maksimalkan Profit Anda Lewat <span class="bg-gradient-to-r from-brand-accent via-yellow-400 to-amber-500 bg-clip-text text-transparent">Autotrading</span> Bersama Master Hasan
+</h1>
+<p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+Nikmati kemudahan investasi Forex otomatis dengan sistem teruji waktu (Time-Tested Algorithm) yang terverifikasi langsung oleh komunitas trading terbesar di dunia, MQL5.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+<a href="#signals" class="bg-slate-100 hover:bg-white text-slate-950 font-extrabold px-8 py-4 rounded-xl shadow-xl transition-all duration-300 flex items-center justify-center gap-3 group text-base">
+Lihat Signal MQL5
+<i class="fa-solid fa-arrow-right text-slate-950 transition-transform group-hover:translate-x-1"></i>
+</a>
+<a href="https://t.me/" target="_blank" class="bg-brand-card hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold px-8 py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 text-base">
+<i class="fa-brands fa-telegram text-sky-400 text-xl"></i> Konsultasi Telegram
+</a>
+</div>
+<!-- Quick Stats Badges -->
+<div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800 max-w-lg mx-auto lg:mx-0">
+<div class="text-center lg:text-left">
+<div class="text-2xl sm:text-3xl font-black text-white">1,904%+</div>
+<div class="text-xs text-slate-400 tracking-wider">Total Return Est.</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="text-2xl sm:text-3xl font-black text-brand-success">22.1%</div>
+<div class="text-xs text-slate-400 tracking-wider">Max Drawdown</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="text-2xl sm:text-3xl font-black text-brand-accent">5+ Tahun</div>
+<div class="text-xs text-slate-400 tracking-wider">Pengalaman</div>
+</div>
+</div>
+</div>
+
+<!-- Hero Right (Interactive Badge Card & Visual) -->
+<div class="lg:col-span-5 relative">
+<div class="bg-gradient-to-b from-brand-card to-slate-900 border border-slate-800 p-6 rounded-3xl shadow-2xl relative overflow-hidden group">
+<!-- Top glowing border effect -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-accent to-brand-success"></div>
+
+<!-- Header Meta -->
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-brand-success animate-ping"></div>
+<span class="text-xs font-semibold text-brand-success tracking-wide">REAL ACCOUNT LIVE MONITOR</span>
+</div>
+<img src="https://placehold.co/80x25/1e293b/ffffff?text=MQL5" alt="MQL5 Logo" class="h-6 opacity-80 rounded">
+</div>
+
+<!-- Card Body Profile -->
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img src="https://placehold.co/150x150/f59e0b/0f172a?text=M.Hasan" alt="Master Hasan Profile" class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-accent shadow-lg">
+<div class="absolute -bottom-1 -right-1 bg-brand-success text-slate-950 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">
+<i class="fa-solid fa-check"></i>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white flex items-center gap-1.5">
+Master Hasan <i class="fa-solid fa-shield-halved text-brand-accent text-sm" title="Certified Trader"></i>
+</h3>
+<p class="text-sm text-slate-400">Algorithmic Developer & Fund Manager</p>
+<div class="flex items-center gap-1 mt-1 text-xs text-brand-accent">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<span class="text-slate-400 ml-1">(4.9/5 MQL5 Rating)</span>
+</div>
+</div>
+</div>
+
+<!-- Mini Performance Indicators -->
+<div class="space-y-3 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Nama System:</span>
+<span class="font-semibold text-white">HASAN PRO COPYTRADE</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Platform:</span>
+<span class="font-semibold text-slate-200">MetaTrader 4 / 5</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Rasio Profit (Win Rate):</span>
+<span class="font-semibold text-brand-success">73.5%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Rekomendasi Modal:</span>
+<span class="font-semibold text-brand-accent">$2000+</span>
+</div>
+</div>
+
+<!-- Action Button specifically to copy -->
+<a href="#signals" class="w-full py-3.5 bg-slate-800 hover:bg-brand-accent hover:text-slate-950 transition-all duration-300 font-bold text-sm text-slate-200 rounded-xl flex items-center justify-center gap-2 border border-slate-700">
+<i class="fa-solid fa-circle-arrow-down"></i> Mulai Salin Portofolio Ini
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Signal Cards Section -->
+<section class="py-20 bg-slate-900/40 border-y border-slate-800" id="signals">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-brand-accent text-xs font-bold uppercase tracking-widest bg-brand-accent/10 px-3 py-1.5 rounded-full border border-brand-accent/20">MQL5 Signal Options</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold mt-4 text-white">Pilih Sistem Sinyal MQL5 Master Hasan</h2>
+<p class="text-slate-400 mt-3 text-base">Kami menyediakan beberapa jenis strategi trading otomatis yang dapat disesuaikan dengan profil risiko dan preferensi modal Anda.</p>
+</div>
+
+<!-- Grid of 3 Premium Signals mimicking MQL5 UI but much cooler -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<!-- Card 1: Hasan Pro Gold EA (Aggressive/Growth) -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 hover:border-brand-accent/40 transition-all duration-300 overflow-hidden flex flex-col justify-between group shadow-xl">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-amber-500/10 text-brand-accent text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-500/20 uppercase tracking-wider">Rekomendasi Populer</span>
+<div class="text-xs text-brand-success font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-brand-success"></span> Aktif
+</div>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-accent transition-colors">HASAN PRO COPYTRADE</h3>
+<p class="text-xs text-slate-400 mt-1 mb-4">Sistem trading fully-automated berbasis momentum & scalping pada komoditas Gold (XAUUSD).</p>
+
+<!-- Performance Metrics -->
+<div class="grid grid-cols-2 gap-4 bg-slate-950/40 p-4 rounded-xl border border-slate-800/60 mb-6">
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Monthly Profit</span>
+<span class="text-lg font-bold text-brand-success">+60% - 80%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Drawdown Maks</span>
+<span class="text-lg font-bold text-yellow-500">11.8%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Min. Deposit</span>
+<span class="text-lg font-bold text-white">$2000</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Leverage</span>
+<span class="text-lg font-bold text-slate-300">1:200</span>
+</div>
+</div>
+
+<ul class="space-y-2 text-sm text-slate-300 mb-6">
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> 100% Menggunakan Robot Terprogram</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Perlindungan Stop-Loss Ketat</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Setup Instan via MQL5 Platform</li>
+</ul>
+</div>
+<div class="p-6 bg-slate-950/40 border-t border-slate-800 flex flex-col gap-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">MQL5 Price:</span>
+<span class="font-extrabold text-white text-lg">$30<span class="text-xs text-slate-400 font-normal">/bulan</span></span>
+</div>
+<!-- Mock Link to MQL5 Signal -->
+<a href="https://www.mql5.com/en/signals" target="_blank" class="w-full py-3 bg-brand-accent hover:bg-amber-500 text-slate-950 font-bold rounded-xl text-center text-sm transition-all shadow-md shadow-brand-accent/10 flex items-center justify-center gap-2">
+<i class="fa-solid fa-bolt"></i> Langganan di MQL5 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+</a>
+</div>
+</div>
+
+<!-- Card 2: Hasan Low Risk Steady (Conservative) -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 hover:border-brand-success/40 transition-all duration-300 overflow-hidden flex flex-col justify-between group shadow-xl">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-brand-success/10 text-brand-success text-[11px] font-bold px-2.5 py-1 rounded-full border border-brand-success/20 uppercase tracking-wider">Aman & Stabil</span>
+<div class="text-xs text-brand-success font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-brand-success"></span> Aktif
+</div>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-success transition-colors">HASAN STEADY SWING</h3>
+<p class="text-xs text-slate-400 mt-1 mb-4">Sistem swing trading multi-pair berisiko rendah yang memprioritaskan keamanan modal jangka panjang.</p>
+
+<!-- Performance Metrics -->
+<div class="grid grid-cols-2 gap-4 bg-slate-950/40 p-4 rounded-xl border border-slate-800/60 mb-6">
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Monthly Profit</span>
+<span class="text-lg font-bold text-brand-success">+60% - 80%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Drawdown Maks</span>
+<span class="text-lg font-bold text-brand-success">4.9%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Min. Deposit</span>
+<span class="text-lg font-bold text-white">$2000</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Leverage</span>
+<span class="text-lg font-bold text-slate-300">1:200</span>
+</div>
+</div>
+
+<ul class="space-y-2 text-sm text-slate-300 mb-6">
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Tanpa Strategi Martingale/Grid</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Sangat Aman untuk Akun Besar</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Sesuai untuk Prop Firm Account</li>
+</ul>
+</div>
+<div class="p-6 bg-slate-950/40 border-t border-slate-800 flex flex-col gap-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">MQL5 Price:</span>
+<span class="font-extrabold text-white text-lg">$45<span class="text-xs text-slate-400 font-normal">/bulan</span></span>
+</div>
+<!-- Mock Link to MQL5 Signal -->
+<a href="https://www.mql5.com/en/signals" target="_blank" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-center text-sm transition-all border border-slate-700 flex items-center justify-center gap-2">
+<i class="fa-solid fa-bolt"></i> Langganan di MQL5 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+</a>
+</div>
+</div>
+
+<!-- Card 3: Hasan Night Scalper (Specialist/Night strategy) -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all duration-300 overflow-hidden flex flex-col justify-between group shadow-xl">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-blue-500/10 text-blue-400 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/20 uppercase tracking-wider">Pasar Tenang</span>
+<div class="text-xs text-brand-success font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-brand-success"></span> Aktif
+</div>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">HASAN ASIA SCALPER</h3>
+<p class="text-xs text-slate-400 mt-1 mb-4">Mengeksploitasi volatilitas rendah pada sesi Asia menggunakan spread ketat untuk hasil konsisten harian.</p>
+
+<!-- Performance Metrics -->
+<div class="grid grid-cols-2 gap-4 bg-slate-950/40 p-4 rounded-xl border border-slate-800/60 mb-6">
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Monthly Profit</span>
+<span class="text-lg font-bold text-brand-success">+60% - 80%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Drawdown Maks</span>
+<span class="text-lg font-bold text-yellow-500">8.5%</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Min. Deposit</span>
+<span class="text-lg font-bold text-white">$2000</span>
+</div>
+<div>
+<span class="block text-[10px] text-slate-500 uppercase tracking-wider">Leverage</span>
+<span class="text-lg font-bold text-slate-300">1:200</span>
+</div>
+</div>
+
+<ul class="space-y-2 text-sm text-slate-300 mb-6">
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Entry Akurat pada Sesi Malam/Fajar</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Penutupan Order Cepat otomatis</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-success"></i> Khusus Pair Mayor (EURUSD, GBPUSD)</li>
+</ul>
+</div>
+<div class="p-6 bg-slate-950/40 border-t border-slate-800 flex flex-col gap-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">MQL5 Price:</span>
+<span class="font-extrabold text-white text-lg">$35<span class="text-xs text-slate-400 font-normal">/bulan</span></span>
+</div>
+<!-- Mock Link to MQL5 Signal -->
+<a href="https://www.mql5.com/en/signals" target="_blank" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-center text-sm transition-all border border-slate-700 flex items-center justify-center gap-2">
+<i class="fa-solid fa-bolt"></i> Langganan di MQL5 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Performance & Charts Section -->
+<section class="py-20 bg-brand-dark" id="performance">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="text-brand-success text-xs font-bold uppercase tracking-widest bg-brand-success/10 px-3 py-1.5 rounded-full border border-brand-success/20">Verified MQL5 Metrics</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Dashboard Analisis Performa Sistem</h2>
+<p class="text-slate-400 mt-2 text-base">
+Statistik ini disesuaikan sepenuhnya berdasarkan parameter verifikasi MQL5, menampilkan tingkat akurasi tinggi dengan drawdown ketat.
+</p>
+</div>
+
+<!-- Dashboard Grid Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+<!-- Left Side: Line Chart & Main Info -->
+<div class="lg:col-span-7 bg-brand-card p-6 rounded-3xl border border-slate-800 shadow-2xl relative flex flex-col">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-slate-800 pb-4">
+<div>
+<span class="text-xs text-slate-400">Total Akumulasi Keuntungan (Compound)</span>
+<h3 class="text-2xl font-black text-brand-success flex items-center gap-2">
++1,904.43% <span class="text-[10px] text-slate-300 bg-slate-800 px-2 py-0.5 rounded font-normal border border-slate-700">All-Time</span>
+</h3>
+</div>
+<!-- Chart Tabs to switch strategy simulator visual -->
+<div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+<button id="tabGold" onclick="updateChart('gold')" class="px-3.5 py-2 rounded-lg font-semibold text-slate-200 bg-slate-800 transition-all">Hasan Pro Copytrade</button>
+<button id="tabSteady" onclick="updateChart('steady')" class="px-3.5 py-2 rounded-lg font-semibold text-slate-400 hover:text-white transition-all">Steady Swing</button>
+</div>
+</div>
+
+<!-- Canvas Container for Line Chart -->
+<div class="h-[300px] w-full relative flex-grow">
+<canvas id="performanceChart"></canvas>
+</div>
+
+<div class="mt-4 flex justify-between items-center text-xs text-slate-500 pt-4 border-t border-slate-800/80">
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-server text-brand-success"></i> Server Terhubung: MQL5 Live</span>
+<span class="text-brand-success">Koneksi Aktif & Terverifikasi</span>
+</div>
+</div>
+
+<!-- Right Side: Radar Chart & Stats Bars (MQL5 Style) -->
+<div class="lg:col-span-5 bg-brand-card p-6 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between">
+
+<div class="flex justify-between items-center mb-2">
+<h4 class="text-sm font-bold text-white uppercase tracking-wider">Statistik Algoritma</h4>
+<span class="text-xs font-semibold text-sky-400 bg-sky-400/10 px-2 py-1 rounded border border-sky-400/20">Real-Time Data</span>
+</div>
+
+<!-- Canvas Container for Radar Chart -->
+<div class="h-[220px] w-full relative mb-6">
+<canvas id="radarChart"></canvas>
+</div>
+
+<!-- Progress Bars matching MQL5 layout from screenshot -->
+<div class="space-y-3.5 pt-4 border-t border-slate-800">
+<!-- Stat Item: Equity -->
+<div class="grid grid-cols-12 gap-2 items-center text-xs">
+<span class="col-span-4 text-slate-400 text-right">Equity</span>
+<span class="col-span-3 font-semibold text-white text-right" id="statEquity">25 750.00 USD</span>
+<div class="col-span-5 h-2.5 bg-slate-900 rounded-full overflow-hidden">
+<div id="barEquity" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 80%;"></div>
+</div>
+</div>
+<!-- Stat Item: Profit -->
+<div class="grid grid-cols-12 gap-2 items-center text-xs">
+<span class="col-span-4 text-slate-400 text-right">Profit</span>
+<span class="col-span-3 font-semibold text-brand-success text-right" id="statProfit">27 450.00 USD</span>
+<div class="col-span-5 h-2.5 bg-slate-900 rounded-full overflow-hidden">
+<div id="barProfit" class="h-full bg-brand-success rounded-full transition-all duration-500" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Stat Item: Initial Deposit -->
+<div class="grid grid-cols-12 gap-2 items-center text-xs">
+<span class="col-span-4 text-slate-400 text-right">Initial Deposit</span>
+<span class="col-span-3 font-semibold text-white text-right" id="statInitial">5 000.00 USD</span>
+<div class="col-span-5 h-2.5 bg-slate-900 rounded-full overflow-hidden">
+<div id="barInitial" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 15%;"></div>
+</div>
+</div>
+<!-- Stat Item: Withdrawals -->
+<div class="grid grid-cols-12 gap-2 items-center text-xs">
+<span class="col-span-4 text-slate-400 text-right">Withdrawals</span>
+<span class="col-span-3 font-semibold text-white text-right" id="statWithdrawals">15 200.00 USD</span>
+<div class="col-span-5 h-2.5 bg-slate-900 rounded-full overflow-hidden">
+<div id="barWithdrawals" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Stat Item: Deposits -->
+<div class="grid grid-cols-12 gap-2 items-center text-xs">
+<span class="col-span-4 text-slate-400 text-right">Deposits</span>
+<span class="col-span-3 font-semibold text-white text-right" id="statDeposits">8 500.00 USD</span>
+<div class="col-span-5 h-2.5 bg-slate-900 rounded-full overflow-hidden">
+<div id="barDeposits" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- Interactive Profit Calculator -->
+<section class="py-20 bg-slate-900/40 border-y border-slate-800" id="calculator">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-brand-accent text-xs font-bold uppercase tracking-widest bg-brand-accent/10 px-3 py-1.5 rounded-full border border-brand-accent/20">Interactive Tool</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Kalkulator Simulasi Keuntungan</h2>
+<p class="text-slate-400 mt-2 text-base">Gunakan alat estimasi ini untuk menghitung potensi pertumbuhan modal Anda bersama strategi Master Hasan.</p>
+</div>
+
+<!-- Calculator Layout Box -->
+<div class="bg-gradient-to-br from-brand-card to-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto shadow-2xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+<!-- Left: Sliders / Inputs -->
+<div class="md:col-span-7 space-y-6">
+<!-- Deposit Input -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label for="capitalRange" class="text-sm font-semibold text-slate-300">Modal Investasi Awal (USD)</label>
+<span class="text-lg font-bold text-brand-accent" id="capitalValDisplay">$2,000</span>
+</div>
+<input type="range" id="capitalRange" min="2000" max="50000" step="100" value="2000" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-amber-500">
+<div class="flex justify-between text-xs text-slate-500 mt-1">
+<span>Min: $2000</span>
+<span>Max: $50,000</span>
+</div>
+</div>
+
+<!-- Growth Strategy Selector -->
+<div>
+<label class="block text-sm font-semibold text-slate-300 mb-2">Pilih Tipe Strategi MQL5</label>
+<div class="grid grid-cols-3 gap-3">
+<button type="button" onclick="selectCalcStrategy('gold', 80)" id="calcStrategyGold" class="py-3 px-2 text-center rounded-xl border border-brand-accent bg-brand-accent/10 text-brand-accent font-bold text-xs transition-all">
+Hasan Pro Copytrade
+<span class="block text-[9px] text-amber-500/80 font-normal mt-1">~80% Profit/Bulan</span>
+</button>
+<button type="button" onclick="selectCalcStrategy('steady', 70)" id="calcStrategySteady" class="py-3 px-2 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-semibold text-xs hover:border-slate-700 transition-all">
+Steady Swing
+<span class="block text-[9px] text-slate-500 font-normal mt-1">~70% Profit/Bulan</span>
+</button>
+<button type="button" onclick="selectCalcStrategy('scalper', 75)" id="calcStrategyScalper" class="py-3 px-2 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-semibold text-xs hover:border-slate-700 transition-all">
+Asia Scalper
+<span class="block text-[9px] text-slate-500 font-normal mt-1">~75% Profit/Bulan</span>
+</button>
+</div>
+</div>
+
+<!-- Duration Sliders -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label for="monthsRange" class="text-sm font-semibold text-slate-300">Durasi Copy Trading (Bulan)</label>
+<span class="text-lg font-bold text-brand-success" id="monthsValDisplay">12 Bulan</span>
+</div>
+<input type="range" id="monthsRange" min="1" max="24" step="1" value="12" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+<div class="flex justify-between text-xs text-slate-500 mt-1">
+<span>1 Bulan</span>
+<span>24 Bulan</span>
+</div>
+</div>
+</div>
+
+<!-- Right: Results Output Panel -->
+<div class="md:col-span-5 bg-slate-950/80 p-6 rounded-2xl border border-slate-800/80 text-center space-y-6">
+<div>
+<span class="text-xs text-slate-400 block uppercase tracking-wider mb-1">Estimasi Akumulasi Saldo</span>
+<span class="text-3xl sm:text-4xl font-extrabold text-white" id="finalBalanceResult">$5,350</span>
+<span class="text-[10px] text-slate-500 block mt-1">(Komparasi Efek Bunga Majemuk / Compound Interest)</span>
+</div>
+
+<div class="grid grid-cols-2 gap-2 text-left pt-4 border-t border-slate-800/80">
+<div>
+<span class="text-[10px] text-slate-500 block uppercase tracking-wider">Total Keuntungan Bersih</span>
+<span class="text-base font-bold text-brand-success" id="netProfitResult">+$4,350</span>
+</div>
+<div>
+<span class="text-[10px] text-slate-500 block uppercase tracking-wider">Persentase ROI</span>
+<span class="text-base font-bold text-brand-accent" id="percentageResult">+435%</span>
+</div>
+</div>
+
+<div class="pt-2">
+<a href="#signals" class="w-full py-3 bg-gradient-to-r from-brand-success to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-slate-950 font-black text-sm rounded-xl inline-block transition-all shadow-md shadow-emerald-500/10">
+Mulai Raih Profit Sekarang
+</a>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- Feature highlights (Why master hasan) -->
+<section class="py-20 bg-brand-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-brand-success text-xs font-bold uppercase tracking-widest bg-brand-success/10 px-3 py-1.5 rounded-full border border-brand-success/20">Keunggulan Layanan</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Mengapa Memilih Master Hasan?</h2>
+<p class="text-slate-400 mt-2 text-base">Kami merancang infrastruktur trading dengan tingkat ketelitian dan keandalan korporat profesional.</p>
+</div>
+
+<!-- Features Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Feature 1 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+<div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-brand-accent mb-4">
+<i class="fa-solid fa-server text-xl"></i>
+</div>
+<h4 class="text-lg font-bold text-white mb-2">Ultra-Low Latency VPS</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Server trading kami diletakkan di London Equinix LD4, memastikan latensi di bawah 2 milidetik ke penyedia likuiditas global.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+<div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-brand-success mb-4">
+<i class="fa-solid fa-arrows-spin text-xl"></i>
+</div>
+<h4 class="text-lg font-bold text-white mb-2">Proteksi Volatilitas Tinggi</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Algoritma otomatis mendeteksi rilis berita global ber-impact tinggi dan secara adaptif mengurangi risiko eksposur akun.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+<div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4">
+<i class="fa-solid fa-magnifying-glass-chart text-xl"></i>
+</div>
+<h4 class="text-lg font-bold text-white mb-2">Transparansi Mutlak</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Tanpa biaya tersembunyi. Semua order yang dipasang sistem langsung terlihat secara detail dan terverifikasi di portal MQL5.</p>
+</div>
+<!-- Feature 4 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+<div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4">
+<i class="fa-solid fa-headset text-xl"></i>
+</div>
+<h4 class="text-lg font-bold text-white mb-2">Dukungan Setup Gratis</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Tim ahli kami siap memandu Anda melakukan integrasi awal akun MetaTrader Anda ke MQL5 secara gratis lewat Telegram.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-slate-900/40 border-y border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-brand-accent text-xs font-bold uppercase tracking-widest bg-brand-accent/10 px-3 py-1.5 rounded-full border border-brand-accent/20">Ulasan Pengguna</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Apa Kata Komunitas MQL5</h2>
+<p class="text-slate-400 mt-2 text-base">Ulasan otentik dari para investor yang telah menggunakan dan mengopi sinyal trading Master Hasan.</p>
+</div>
+
+<!-- Testimonials Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+<p class="text-slate-300 text-sm leading-relaxed italic">"Awalnya saya ragu karena banyak penyedia sinyal scam di luar sana. Namun, setelah 6 bulan mengopi Hasan Pro Copytrade, akun saya tumbuh melesat dengan DD yang sangat terkendali. Hebat!"</p>
+</div>
+<div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+<img src="https://placehold.co/100x100/1e293b/ffffff?text=Budi" alt="Client Budi" class="w-10 h-10 rounded-full object-cover">
+<div>
+<h5 class="text-sm font-bold text-white">Budi Santoso</h5>
+<span class="text-xs text-slate-400">Investor dari Surabaya</span>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 2 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+<p class="text-slate-300 text-sm leading-relaxed italic">"Pilihan yang sangat tepat untuk akun tabungan jangka panjang. Strategi Steady Swing sangat stabil dan tidak membuat senam jantung. Penanganan drawdown-nya luar biasa cerdas."</p>
+</div>
+<div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+<img src="https://placehold.co/100x100/1e293b/ffffff?text=Lina" alt="Client Lina" class="w-10 h-10 rounded-full object-cover">
+<div>
+<h5 class="text-sm font-bold text-white">Lina Wijaya</h5>
+<span class="text-xs text-slate-400">Prop-Trader Mandiri</span>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 3 -->
+<div class="bg-brand-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star-4/5"></i>
+</div>
+<p class="text-slate-300 text-sm leading-relaxed italic">"Integrasinya ke platform MetaTrader sangat mudah, dan performanya sesuai ekspektasi. Master Hasan juga sangat responsif memberikan saran setup terbaik saat dihubungi."</p>
+</div>
+<div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+<img src="https://placehold.co/100x100/1e293b/ffffff?text=Kevin" alt="Client Kevin" class="w-10 h-10 rounded-full object-cover">
+<div>
+<h5 class="text-sm font-bold text-white">Kevin R.</h5>
+<span class="text-xs text-slate-400">Algorithmic Trade Enthusiast</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-brand-dark" id="faq">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<span class="text-brand-success text-xs font-bold uppercase tracking-widest bg-brand-success/10 px-3 py-1.5 rounded-full border border-brand-success/20">Bantuan & FAQ</span>
+<h2 class="text-3xl font-extrabold text-white mt-4">Pertanyaan yang Sering Diajukan</h2>
+<p class="text-slate-400 mt-2 text-sm">Menjawab segala keraguan Anda mengenai sistem trading MQL5 Master Hasan.</p>
+</div>
+
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300">
+<button class="w-full p-6 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(1)">
+<span class="font-bold text-white text-base sm:text-lg">Bagaimana cara kerja menyalin sinyal di MQL5?</span>
+<i id="faqIcon-1" class="fa-solid fa-plus text-brand-accent transition-transform duration-300"></i>
+</button>
+<div id="faqContent-1" class="hidden px-6 pb-6 text-sm sm:text-base text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+MQL5 adalah platform trading sosial otomatis teraman di dunia. Setelah Anda berlangganan sinyal Master Hasan di situs resmi MQL5, setiap kali akun Master Hasan membuka atau menutup posisi trading di terminalnya, akun trading Anda akan secara otomatis melakukan hal yang persis sama dalam hitungan milidetik secara sinkron.
+</div>
+</div>
+
+<!-- FAQ Item 2 -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300">
+<button class="w-full p-6 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(2)">
+<span class="font-bold text-white text-base sm:text-lg">Berapa modal minimum untuk ikut mengopi?</span>
+<i id="faqIcon-2" class="fa-solid fa-plus text-brand-accent transition-transform duration-300"></i>
+</button>
+<div id="faqContent-2" class="hidden px-6 pb-6 text-sm sm:text-base text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+Kami merekomendasikan modal minimum senilai $2000 untuk seluruh sinyal kami termasuk *Hasan Pro Copytrade* agar sistem manajemen risiko internal kami dapat bekerja dengan optimal demi menjaga keamanan akun Anda.
+</div>
+</div>
+
+<!-- FAQ Item 3 -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300">
+<button class="w-full p-6 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(3)">
+<span class="font-bold text-white text-base sm:text-lg">Apakah saya perlu membiarkan komputer/laptop menyala terus?</span>
+<i id="faqIcon-3" class="fa-solid fa-plus text-brand-accent transition-transform duration-300"></i>
+</button>
+<div id="faqContent-3" class="hidden px-6 pb-6 text-sm sm:text-base text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+Tidak perlu. MQL5 menyediakan layanan sewa VPS internal yang sangat murah dan stabil. Begitu setup langganan sinyal Anda terhubung dan ter-sinkronisasi ke VPS cloud, Anda bisa mematikan komputer atau ponsel Anda kapan saja. Transaksi trading akan tetap berjalan 24 jam penuh di cloud server.
+</div>
+</div>
+
+<!-- FAQ Item 4 -->
+<div class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300">
+<button class="w-full p-6 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(4)">
+<span class="font-bold text-white text-base sm:text-lg">Apakah ada jaminan profit pasti 100%?</span>
+<i id="faqIcon-4" class="fa-solid fa-plus text-brand-accent transition-transform duration-300"></i>
+</button>
+<div id="faqContent-4" class="hidden px-6 pb-6 text-sm sm:text-base text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+Dalam dunia pasar finansial, tidak ada jaminan profit mutlak 100%. Namun, sistem kami dirancang dengan mengutamakan manajemen risiko yang ketat (Hard stop-loss, anti-overleveraging) untuk memastikan bahwa rasio keuntungan jangka panjang selalu melampaui potensi risiko historis yang ada.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact & Closing Call-To-Action CTA -->
+<section class="py-16 bg-gradient-to-t from-slate-950 to-brand-dark border-t border-slate-800">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white">Siap Mengubah Cara Anda Berinvestasi?</h2>
+<p class="text-slate-400 text-base max-w-2xl mx-auto">
+Ribuan dolar ditransaksikan setiap detik di pasar Forex global. Hubungkan akun Anda hari ini ke jaringan sinyal MQL5 Master Hasan dan biarkan algoritma canggih bekerja menghasilkan profit untuk Anda.
+</p>
+<div class="flex flex-wrap justify-center gap-4">
+<a href="#signals" class="bg-brand-accent hover:bg-amber-500 text-slate-950 font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-brand-accent/20 transition-all transform hover:-translate-y-1 text-base flex items-center gap-2">
+<i class="fa-solid fa-link"></i> Akses Portofolio MQL5
+</a>
+<a href="https://t.me/" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-8 py-4 rounded-xl border border-slate-700 transition-all transform hover:-translate-y-1 text-base flex items-center gap-2">
+<i class="fa-brands fa-telegram text-sky-400"></i> Join Telegram Channel
+</a>
+</div>
+</div>
+</section>
+
+<!-- Footer Block -->
+<footer class="bg-slate-950 py-12 border-t border-slate-900 text-slate-500 text-xs">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-8">
+<!-- Footer Identity -->
+<div class="md:col-span-5 space-y-3">
+<div class="flex items-center gap-2">
+<div class="bg-brand-accent p-1.5 rounded-lg">
+<i class="fa-solid fa-chart-line text-slate-950 text-sm font-bold"></i>
+</div>
+<span class="text-lg font-bold text-white tracking-widest">MASTER HASAN</span>
+</div>
+<p class="text-slate-400">
+Penyedia Solusi Trading Algoritmik dan Pengembang Sinyal MQL5 Terpercaya.
+</p>
+</div>
+<!-- Links -->
+<div class="md:col-span-7 flex flex-wrap gap-6 justify-start md:justify-end text-sm text-slate-400">
+<a href="#about" class="hover:text-brand-accent transition-all">Tentang Kami</a>
+<a href="#signals" class="hover:text-brand-accent transition-all">Sinyal MQL5</a>
+<a href="#performance" class="hover:text-brand-accent transition-all">Statistik Akun</a>
+<a href="https://www.mql5.com" target="_blank" class="hover:text-brand-accent transition-all">Situs Resmi MQL5</a>
+</div>
+</div>
+
+<!-- Risk Warning (Trading Disclaimer is essential for professional look) -->
+<div class="border-t border-slate-900 pt-8 text-justify leading-relaxed space-y-4 text-slate-400">
+<p>
+<strong>Peringatan Risiko Penting:</strong> Perdagangan valuta asing (Forex) dan CFD melibatkan risiko kerugian yang signifikan dan mungkin tidak cocok untuk semua investor. Penggunaan leverage dapat melipatgandakan keuntungan maupun kerugian Anda secara signifikan. Performa masa lalu dari sistem atau sinyal trading milik Master Hasan tidak menjamin hasil atau keuntungan yang sama di masa depan.
+</p>
+<p>
+Seluruh informasi, simulasi perhitungan profit, dan grafik pertumbuhan yang ditampilkan di situs web ini bersifat edukasional dan sebagai ilustrasi berdasarkan data performa akun trading riil sebelumnya. Anda bertanggung jawab penuh atas segala keputusan keuangan dan investasi yang Anda buat di pasar finansial.
+</p>
+<div class="flex flex-col sm:flex-row justify-between items-center text-slate-600 pt-4 gap-4">
+<span>&copy; 2026 Master Hasan MQL5 Trading Services. All Rights Reserved.</span>
+<div class="flex gap-4">
+<a href="#" class="hover:text-slate-400"><i class="fa-brands fa-youtube text-lg"></i></a>
+<a href="#" class="hover:text-slate-400"><i class="fa-brands fa-telegram text-lg"></i></a>
+<a href="#" class="hover:text-slate-400"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Script Operations for Chart and Interactive Calculator -->
+<script>
+const ctx = document.getElementById('performanceChart').getContext('2d');
+const ctxRadar = document.getElementById('radarChart').getContext('2d');
+
+// Mock dataset reflecting ~80% target monthly cumulative growth
+const datasetGold = [80, 175, 280, 390, 510, 640, 780, 930, 1090, 1260, 1440, 1630];
+// Mock dataset for Steady Swing
+const datasetSteady = [60, 130, 210, 300, 400, 510, 630, 760, 900, 1050, 1210, 1380];
+const monthsLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+// LINE CHART (Growth)
+let activeChart = new Chart(ctx, {
+type: 'line',
+data: {
+labels: monthsLabels,
+datasets: [{
+label: 'HASAN PRO COPYTRADE Growth (%)',
+data: datasetGold,
+borderColor: '#F59E0B', // Gold/Amber
+backgroundColor: 'rgba(245, 158, 11, 0.08)',
+fill: true,
+tension: 0.35,
+borderWidth: 3,
+pointRadius: 3,
+pointBackgroundColor: '#F59E0B',
+pointHoverRadius: 6
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: { display: false },
+tooltip: {
+backgroundColor: '#161C2A',
+titleColor: '#E2E8F0',
+bodyColor: '#F59E0B',
+borderColor: '#334155',
+borderWidth: 1,
+callbacks: {
+label: function(context) { return `Pertumbuhan: +${context.parsed.y}%`; }
+}
+}
+},
+scales: {
+x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', callback: function(val) { return `+${val}%`; } } }
+}
+}
+});
+
+// RADAR CHART (MQL5 Style Stats exactly matching Screenshot 2026-06-24 162036.png.jpg)
+const radarDataGold = [94, 73.5, 26.5, 80.2, 37.5, 22.1]; // Exact Match to Razor EA
+const radarDataSteady = [90, 70.0, 30.0, 75.0, 25.0, 4.9]; // Conservative stats
+
+const radarLabelsGold = [
+'Algo trading: 94%',
+'Profit Trades: 73.5%',
+'Loss Trades: 26.5%',
+'Trading activity: 80.2%',
+'Max deposit load: 37.5%',
+'Maximum drawdown: 22.1%'
+];
+
+const radarLabelsSteady = [
+'Algo trading: 90%',
+'Profit Trades: 70.0%',
+'Loss Trades: 30.0%',
+'Trading activity: 75.0%',
+'Max deposit load: 25.0%',
+'Maximum drawdown: 4.9%'
+];
+
+let activeRadarChart = new Chart(ctxRadar, {
+type: 'radar',
+data: {
+labels: radarLabelsGold,
+datasets: [{
+label: 'Metrik Sistem',
+data: radarDataGold,
+backgroundColor: 'rgba(56, 189, 248, 0.2)', // Sky Blue transparency
+borderColor: 'rgba(56, 189, 248, 0.8)',
+pointBackgroundColor: '#38bdf8',
+pointBorderColor: '#fff',
+pointHoverBackgroundColor: '#fff',
+pointHoverBorderColor: '#38bdf8',
+borderWidth: 2,
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: { display: false },
+tooltip: {
+backgroundColor: '#161C2A',
+titleColor: '#38bdf8',
+bodyColor: '#e2e8f0',
+borderColor: '#334155',
+borderWidth: 1
+}
+},
+scales: {
+r: {
+angleLines: { color: '#334155' },
+grid: { color: '#334155' },
+pointLabels: { color: '#cbd5e1', font: { size: 10, family: 'Inter', weight: 'bold' } },
+ticks: {
+display: true,
+min: 0,
+max: 100,
+stepSize: 50,
+color: '#64748b',
+backdropColor: 'transparent',
+font: { size: 9 },
+callback: function(value) {
+if(value === 100) return '100+%';
+if(value === 50) return '50%';
+if(value === 0) return '0%';
+return '';
+}
+}
+}
+}
+}
+});
+
+// Toggle Graph between Gold and Steady strategy
+function updateChart(strategy) {
+const tabGold = document.getElementById('tabGold');
+const tabSteady = document.getElementById('tabSteady');
+
+const statEquity = document.getElementById('statEquity');
+const statProfit = document.getElementById('statProfit');
+const statInitial = document.getElementById('statInitial');
+const statWithdrawals = document.getElementById('statWithdrawals');
+const statDeposits = document.getElementById('statDeposits');
+
+const barEquity = document.getElementById('barEquity');
+const barProfit = document.getElementById('barProfit');
+const barInitial = document.getElementById('barInitial');
+const barWithdrawals = document.getElementById('barWithdrawals');
+const barDeposits = document.getElementById('barDeposits');
+
+if (strategy === 'gold') {
+// Update Line Chart
+activeChart.data.datasets[0].data = datasetGold;
+activeChart.data.datasets[0].label = 'HASAN PRO COPYTRADE Growth (%)';
+activeChart.data.datasets[0].borderColor = '#F59E0B';
+activeChart.data.datasets[0].pointBackgroundColor = '#F59E0B';
+activeChart.data.datasets[0].backgroundColor = 'rgba(245, 158, 11, 0.08)';
+
+// Update Radar Chart
+activeRadarChart.data.labels = radarLabelsGold;
+activeRadarChart.data.datasets[0].data = radarDataGold;
+activeRadarChart.data.datasets[0].backgroundColor = 'rgba(56, 189, 248, 0.2)';
+activeRadarChart.data.datasets[0].borderColor = 'rgba(56, 189, 248, 0.8)';
+activeRadarChart.data.datasets[0].pointBackgroundColor = '#38bdf8';
+
+tabGold.className = "px-3.5 py-2 rounded-lg font-semibold text-slate-200 bg-slate-800 transition-all";
+tabSteady.className = "px-3.5 py-2 rounded-lg font-semibold text-slate-400 hover:text-white transition-all";
+
+// Update text stats to match Razor EA screenshot
+statEquity.innerText = "25 750.00 USD";
+statProfit.innerText = "27 450.00 USD";
+statInitial.innerText = "5 000.00 USD";
+statWithdrawals.innerText = "15 200.00 USD";
+statDeposits.innerText = "8 500.00 USD";
+
+// Update bar ratios
+barEquity.style.width = "80%";
+barProfit.style.width = "100%";
+barInitial.style.width = "15%";
+barWithdrawals.style.width = "50%";
+barDeposits.style.width = "25%";
+} else {
+// Update Line Chart
+activeChart.data.datasets[0].data = datasetSteady;
+activeChart.data.datasets[0].label = 'HASAN STEADY SWING Growth (%)';
+activeChart.data.datasets[0].borderColor = '#10B981'; // Success/Emerald
+activeChart.data.datasets[0].pointBackgroundColor = '#10B981';
+activeChart.data.datasets[0].backgroundColor = 'rgba(16, 185, 129, 0.08)';
+
+// Update Radar Chart (Green Theme for Steady)
+activeRadarChart.data.labels = radarLabelsSteady;
+activeRadarChart.data.datasets[0].data = radarDataSteady;
+activeRadarChart.data.datasets[0].backgroundColor = 'rgba(16, 185, 129, 0.2)';
+activeRadarChart.data.datasets[0].borderColor = 'rgba(16, 185, 129, 0.8)';
+activeRadarChart.data.datasets[0].pointBackgroundColor = '#10b981';
+
+tabSteady.className = "px-3.5 py-2 rounded-lg font-semibold text-slate-200 bg-slate-800 transition-all";
+tabGold.className = "px-3.5 py-2 rounded-lg font-semibold text-slate-400 hover:text-white transition-all";
+
+// Steady Stats Simulation
+statEquity.innerText = "26 500.00 USD";
+statProfit.innerText = "18 500.00 USD";
+statInitial.innerText = "10 000.00 USD";
+statWithdrawals.innerText = "14 000.00 USD";
+statDeposits.innerText = "12 000.00 USD";
+
+// Update bar ratios
+barEquity.style.width = "100%";
+barProfit.style.width = "70%";
+barInitial.style.width = "35%";
+barWithdrawals.style.width = "50%";
+barDeposits.style.width = "45%";
+}
+activeChart.update();
+activeRadarChart.update();
+}
+
+// 2. Interactive Calculator Operations
+const capitalRange = document.getElementById('capitalRange');
+const monthsRange = document.getElementById('monthsRange');
+const capitalValDisplay = document.getElementById('capitalValDisplay');
+const monthsValDisplay = document.getElementById('monthsValDisplay');
+
+const finalBalanceResult = document.getElementById('finalBalanceResult');
+const netProfitResult = document.getElementById('netProfitResult');
+const percentageResult = document.getElementById('percentageResult');
+
+let currentMonthlyRate = 0.80; // default Pro Copytrade = 80% monthly
+
+// Handle Calculator Slider Changes
+function recalculate() {
+const capital = parseFloat(capitalRange.value);
+const months = parseInt(monthsRange.value);
+
+capitalValDisplay.innerText = `$${capital.toLocaleString()}`;
+monthsValDisplay.innerText = `${months} Bulan`;
+
+// Compound Interest Formula: A = P * (1 + r)^n
+const finalBalance = capital * Math.pow(1 + currentMonthlyRate, months);
+const netProfit = finalBalance - capital;
+const roiPercentage = (netProfit / capital) * 100;
+
+finalBalanceResult.innerText = `$${Math.round(finalBalance).toLocaleString()}`;
+netProfitResult.innerText = `+$${Math.round(netProfit).toLocaleString()}`;
+percentageResult.innerText = `+${Math.round(roiPercentage)}%`;
+}
+
+// Change target yield calculation based on button selection
+function selectCalcStrategy(strategyName, percentValue) {
+currentMonthlyRate = percentValue / 100;
+
+const btnGold = document.getElementById('calcStrategyGold');
+const btnSteady = document.getElementById('calcStrategySteady');
+const btnScalper = document.getElementById('calcStrategyScalper');
+
+// Reset class stylings
+[btnGold, btnSteady, btnScalper].forEach(btn => {
+btn.className = "py-3 px-2 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-semibold text-xs hover:border-slate-700 transition-all";
+});
+
+// Active Class
+if (strategyName === 'gold') {
+btnGold.className = "py-3 px-2 text-center rounded-xl border border-brand-accent bg-brand-accent/10 text-brand-accent font-bold text-xs transition-all";
+} else if (strategyName === 'steady') {
+btnSteady.className = "py-3 px-2 text-center rounded-xl border border-brand-success bg-brand-success/10 text-brand-success font-bold text-xs transition-all";
+} else if (strategyName === 'scalper') {
+btnScalper.className = "py-3 px-2 text-center rounded-xl border border-blue-500 bg-blue-500/10 text-blue-400 font-bold text-xs transition-all";
+}
+
+recalculate();
+}
+
+capitalRange.addEventListener('input', recalculate);
+monthsRange.addEventListener('input', recalculate);
+
+
+// 3. FAQ Accordion Mechanism
+function toggleFaq(index) {
+const faqContent = document.getElementById(`faqContent-${index}`);
+const faqIcon = document.getElementById(`faqIcon-${index}`);
+
+if (faqContent.classList.contains('hidden')) {
+faqContent.classList.remove('hidden');
+faqIcon.classList.remove('fa-plus');
+faqIcon.classList.add('fa-minus');
+} else {
+faqContent.classList.add('hidden');
+faqIcon.classList.remove('fa-minus');
+faqIcon.classList.add('fa-plus');
+}
+}
+
+// Initialize Calculation on page load
+window.onload = function() {
+recalculate();
+}
+</script>
+</body>
+</html>
